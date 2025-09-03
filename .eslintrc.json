@@ -1,0 +1,9 @@
+{
+    "extends": "next/core-web-vitals",
+    "rules": {
+        "react-hooks/exhaustive-deps": "off", // Disable useEffect dependency warning
+        "no-console": "warn", // Only warn instead of error for console.log
+        "@next/next/no-img-element": "off" // Allow <img> instead of <Image />
+    }
+}
+  

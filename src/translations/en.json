@@ -1,0 +1,35 @@
+{  
+  "code": "en",
+  "dir": "ltr",
+  "language": "English",
+  "translations": {
+    "productName": "Chronexa",
+    "login": "Login",
+    "logout": "Logout",
+    "loginTitle": "Welcome to",
+    "loginDescription": "Log In, Punch In, and Let Location Do the Rest!",
+    "username": "Username",
+    "password": "Password",
+    "usernamePlaceholder": "Enter your username",
+    "passwordPlaceholder": "Enter your password",
+    "captcha": "Captcha",
+    "captchaPlaceholder": "Enter captcha",
+    "rememberMe": "Remember me",
+    "transactionDate": "Transaction Date",
+    "transactionTime": "Transaction Time",
+    "punchIn": "Punch In",
+    "punchOut": "Punch Out",
+    "punchInMessage": "Your attendance has been logged with your current location.",
+    "punchOutMessage": "Your work session has been logged successfully.",
+    "success": "Successful!",
+    "loading": "...Fetching location",
+    "buttons": {
+      "okay": "Okay",
+      "save": "Save",
+      "cancel": "Cancel",
+      "punchIn": "Punch IN",
+      "punchOut": "Punch OUT"
+    }
+  }
+}
+  

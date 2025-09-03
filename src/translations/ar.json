@@ -1,0 +1,35 @@
+{  
+  "code": "ar",
+  "dir": "rtl",
+  "language": "عربي",
+  "translations": {
+    "productName": "Chronexa",
+    "login": "تسجيل الدخول",
+    "logout": "تسجيل الخروج",
+    "loginTitle": "مرحبا بكم في",
+    "loginDescription": "قم بتسجيل الدخول، ثم سجل الدخول، واترك الموقع يقوم بالباقي!",
+    "username": "اسم المستخدم",
+    "password": "كلمة المرور",
+    "usernamePlaceholder": "أدخل اسم المستخدم الخاص بك",
+    "passwordPlaceholder": "أدخل كلمة المرور الخاصة بك",
+    "captcha": "كلمة التحقق",
+    "captchaPlaceholder": "أدخل كلمة التحقق",
+    "rememberMe": "تذكرنى",
+    "transactionDate": "تاريخ المعاملة",
+    "transactionTime": "وقت المعاملة",
+    "punchIn": "لكمة في",
+    "punchOut": "لكمة خارج",
+    "punchInMessage": "لقد تم تسجيل حضورك مع موقعك الحالي.",
+    "punchOutMessage": "لقد تم تسجيل جلسة العمل الخاصة بك بنجاح.",
+    "success": "ناجح!",
+    "loading": "...جارٍ جلب الموقع",
+    "buttons": {
+      "okay": "تمام",
+      "save": "يحفظ",
+      "cancel": "يلغي",
+      "punchIn": "لكمة في",
+      "punchOut": "لكمة خارج"
+    }
+  }
+}
+  

@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*,
+html,
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/*  Side-in animation */
+.side-in {
+  transform: translateX(100%);
+  opacity: 0;
+  animation: side-in 0.5s forwards;
+}
+
+/* Side-out animation */
+.side-out {
+  transform: translateX(100%);
+  opacity: 0;
+  transition: transform 0.5s ease-in, opacity 0.5s ease-in;
+}
+
+/* Keyframes for the side-in effect */
+@keyframes side-in {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+body {
+  overflow-x: hidden;
+}
+
+
+@layer base {
+    :root {
+    --foreground: #FFFFFF;
+    --background: #F9F9F9;
+    --background-transparent: #F9F9F999;
+
+    --primary: #E91D25;
+    --secondary: #404041;
+    --content: #4d0d05;
+
+    --text-primary: #23272E;
+    --text-secondary: #939393;
+
+    --backdrop: #b9543d29;
+    
+    --btn-outline: #919396;
+    --destructive: #ffbfbf;
+    --success: #34C759;
+    --error: #DD2025;
+
+    --border: #9BA9D2;
+    --border-accent: #E9EDF7;
+    --border-grey: #E2E2E2;
+  }
+}
