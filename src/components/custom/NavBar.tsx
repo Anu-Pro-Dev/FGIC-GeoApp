@@ -11,10 +11,10 @@ function NavBar() {
       <div className="flex flex-1">
         <Link href="/dashboard" className="transition-all flex gap-2 items-center">
           <Image
-            width={125}
-            height={55}
+            width={167}
+            height={75}
             alt="logo"
-            src={`/ChronexaLogo.png`}
+            src={`/fgiclogo.png`}
           />
         </Link>
       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useState, useEffect, ReactNode, useContext } from "react";
+import { Translations } from "@/types/translations";
 
 const LOCAL_STORAGE_KEY = "appLanguage";
 
@@ -8,7 +9,7 @@ type Language = "en" | "ar";
 
 interface LanguageContextProps {
   language: Language;
-  translations: Record<string, string> | null;
+  translations: Translations | null;
   direction: "ltr" | "rtl";
   toggleLanguage: (lang: Language) => void;
 }
@@ -22,7 +23,7 @@ const languageConfig: Record<Language, { direction: "ltr" | "rtl"; displayName: 
 
 export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [language, setLanguage] = useState<Language>("en");
-  const [translations, setTranslations] = useState<Record<string, string> | null>(null);
+  const [translations, setTranslations] = useState<Translations | null>(null);
   const [loadingTranslations, setLoadingTranslations] = useState<boolean>(false);
 
   const { direction } = languageConfig[language];
@@ -51,7 +52,7 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
     setLoadingTranslations(true);
     try {
       const translationModule = await import(`@/translations/${lang}.json`);
-      setTranslations(translationModule.default);
+      setTranslations(translationModule.default.translations);
     } catch (error) {
       console.error(`Error loading translations for language: ${lang}`, error);
     } finally {

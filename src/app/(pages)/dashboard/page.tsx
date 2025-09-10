@@ -3,7 +3,6 @@
 import React, { useEffect } from "react";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import Head from "next/head";
 
 const Geolocation = dynamic(() => import("@/components/custom/Geolocation"), {
   ssr: false,
@@ -11,6 +10,10 @@ const Geolocation = dynamic(() => import("@/components/custom/Geolocation"), {
 
 function Dashboard() {
   const router = useRouter();
+
+  useEffect(() => {
+    document.title = "FGIC | Geolocation";
+  }, []);
 
   useEffect(() => {
     const userData = localStorage.getItem('userData');
@@ -36,15 +39,9 @@ function Dashboard() {
   }, [router]);
 
   return (
-    <>
-      <Head>
-        <title>Dashboard - Chronexa</title>
-        <meta name="description" content="Chronexa time management dashboard - Track your attendance and manage your time efficiently." />
-      </Head>
-      <div className="page-container w-full px-[1.5em] bg-foreground">
-        <Geolocation />
-      </div>
-    </>
+    <div className="page-container w-full px-[1.5em] bg-foreground">
+      <Geolocation />
+    </div>
   );
 }
 

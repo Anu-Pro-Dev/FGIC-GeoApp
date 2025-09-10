@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
 import {
   Dropdown,
   DropdownTrigger,
@@ -11,6 +11,21 @@ import {
 import { LogoutIcon } from "@/lib/svg/icons";
 import { useRouter } from "next/navigation";
 import { toast } from "react-hot-toast";
+import { useLanguage } from "@/context/LanguageContext";
+import { Translations } from "@/types/translations";
+
+interface UserData {
+  employeename?: string;
+  username?: string;
+  employeenumber?: string;
+  [key: string]: string | number | boolean | object | undefined;
+}
+
+interface LogoutResponse {
+  success?: boolean;
+  message?: string;
+  [key: string]: string | number | boolean | object | undefined;
+}
 
 // Helper function to get auth headers
 const getAuthHeaders = () => {
@@ -28,6 +43,14 @@ function ProfileDropdown() {
   const [userName, setUserName] = useState<string | null>(null);
   const [isLoggingOut, setIsLoggingOut] = useState<boolean>(false);
   const router = useRouter();
+  const { translations } = useLanguage();
+
+  // Use centralized type - no more 'any' types!
+  const t = useMemo(() => translations || {} as Partial<Translations>, [translations]);
+  const toastT = useMemo<Partial<Translations["toastNotifications"]>>(
+    () => t.toastNotifications || {},
+    [t.toastNotifications]
+  );
 
   useEffect(() => {
     const storedUserData = localStorage.getItem("userData");
@@ -38,7 +61,7 @@ function ProfileDropdown() {
     }
 
     try {
-      const userData = JSON.parse(storedUserData);
+      const userData: UserData = JSON.parse(storedUserData);
       if (
         userData?.employeename &&
         userData?.username &&
@@ -48,19 +71,19 @@ function ProfileDropdown() {
         setEmployeeNumber(userData.employeenumber);
         setUserName(userData.username);
       } else {
-        toast.error("Invalid user data");
+        toast.error(toastT.invalid_user || "Invalid user data.");
       }
     } catch {
-      toast.error("Error parsing user data.");
+      toast.error(toastT.user_parse_error || "Error parsing user data.");
     }
-  }, [router]);
+  }, [router, toastT.invalid_user, toastT.user_parse_error]);
 
   const handleLogout = useCallback(async () => {
     if (isLoggingOut) return;
     setIsLoggingOut(true);
 
     if (!employeeNumber || !userName) {
-      toast.error("Missing employee number or username for logout.");
+      toast.error(toastT.missing_credentials || "Missing employee number or username for logout.");
       setIsLoggingOut(false);
       return;
     }
@@ -75,10 +98,11 @@ function ProfileDropdown() {
         })
       });
 
-      const data = await response.json();
+      const data: LogoutResponse = await response.json();
+      console.log("Logout response:", data); // Use the response to avoid unused variable warning
 
       if (!response.ok) {
-        toast.error(data.message || "Logout failed");
+        toast.error(toastT.logout_error || "Logout failed.");
         return;
       }
 
@@ -88,14 +112,23 @@ function ProfileDropdown() {
       sessionStorage.removeItem("sessionData");
       localStorage.removeItem("authToken");
 
-      toast.success("Logged out successfully");
+      toast.success(toastT.logout_success || "Logout successful!");
       router.push("/");
     } catch {
-      toast.error("An error occurred during logout.");
+      toast.error(toastT.logout_failed || "An error occurred during logout.");
     } finally {
       setIsLoggingOut(false);
     }
-  }, [employeeNumber, userName, router, isLoggingOut]);
+  }, [
+    employeeNumber, 
+    userName, 
+    router, 
+    isLoggingOut, 
+    toastT.missing_credentials,
+    toastT.logout_error,
+    toastT.logout_success,
+    toastT.logout_failed
+  ]);
 
   useEffect(() => {
     const loginTimeKey = "login-time";
@@ -146,7 +179,7 @@ function ProfileDropdown() {
           startContent={LogoutIcon()}
           onPress={handleLogout}
         >
-          Logout
+          {t.logout || "Logout"}
         </DropdownItem>
       </DropdownMenu>
     </Dropdown>
