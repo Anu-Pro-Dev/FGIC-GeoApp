@@ -92,13 +92,13 @@ const getDistance = (lat1: number, lon1: number, lat2: number, lon2: number) => 
 
 // Device ID detection
 const getDeviceId = () => {
-  const userAgent = navigator.userAgent.toLowerCase();
-  if (/mobile|android|iphone|ipad|tablet/.test(userAgent)) return 102;
-  if (userAgent.includes("chrome")) return 103;
-  if (userAgent.includes("firefox")) return 104;
-  if (userAgent.includes("safari") && !userAgent.includes("chrome")) return 105;
-  if (userAgent.includes("edge")) return 106;
-  return 101;
+  // const userAgent = navigator.userAgent.toLowerCase();
+  // if (/mobile|android|iphone|ipad|tablet/.test(userAgent)) return 102;
+  // if (userAgent.includes("chrome")) return 103;
+  // if (userAgent.includes("firefox")) return 104;
+  // if (userAgent.includes("safari") && !userAgent.includes("chrome")) return 105;
+  // if (userAgent.includes("edge")) return 106;
+  return 5;
 };
 
 // Helper function to get auth headers
@@ -320,10 +320,27 @@ export default function PunchInOutMap() {
       return;
     }
 
+    // Get current employee number
     const userDataStr = localStorage.getItem("userData");
     const userData = userDataStr ? JSON.parse(userDataStr) : {};
-    if (!userData.employeenumber) {
+    const employeeNumber = userData.employeenumber;
+    if (!employeeNumber) {
       toast.error(toastT.user_error || "User data not found.");
+      return;
+    }
+
+    // Get punch history object from localStorage
+    const punchHistoryStr = localStorage.getItem("punchHistory");
+    const punchHistory = punchHistoryStr ? JSON.parse(punchHistoryStr) : {};
+
+    // Get last punch date for this employee
+    const lastPunchDate = punchHistory[employeeNumber];
+
+    // Today's date (YYYY-MM-DD)
+    const todayDate = new Date().toISOString().slice(0, 10);
+
+    if (lastPunchDate === todayDate) {
+      toast.error("You have already punched in today.");
       return;
     }
 
@@ -397,6 +414,9 @@ export default function PunchInOutMap() {
             type: "IN" 
           } 
         }));
+        // Update punch history for this employee
+        punchHistory[employeeNumber] = todayDate;
+        localStorage.setItem("punchHistory", JSON.stringify(punchHistory));
         toast.success(toastT.punch_success || "Punch Successful.");
       } else {
         toast.error(toastT.punch_error || "Failed to record punch.");
